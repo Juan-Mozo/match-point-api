@@ -1,0 +1,11 @@
+services:
+
+  db:
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: matchpoint
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: matchpoint
+    ports:
+      - "5432:5432"
