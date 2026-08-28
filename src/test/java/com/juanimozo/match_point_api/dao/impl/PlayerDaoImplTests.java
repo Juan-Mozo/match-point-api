@@ -10,6 +10,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.jdbc.core.JdbcTemplate;
 
+import com.juanimozo.match_point_api.TestDataUtil;
 import com.juanimozo.match_point_api.domain.Player;
 
 @ExtendWith(MockitoExtension.class)
@@ -23,12 +24,7 @@ public class PlayerDaoImplTests {
 
     @Test
     public void testThatCreatesPlayerGeneratesCorrectSql() {
-        Player player = Player.builder()
-                .id(1L)
-                .userId(1L)
-                .name("Juan Perez")
-                .build();
-
+        Player player = TestDataUtil.createTestPlayer();
         underTest.create(player);
 
         verify(jdbcTemplate).update(
@@ -37,6 +33,16 @@ public class PlayerDaoImplTests {
         );
     }
 
+    @Test
+    public void testThatFinds1GeneratesCorrectSql() {
+        underTest.findOne(1L);
+
+        verify(jdbcTemplate).query(
+            ArgumentMatchers.eq("SELECT id, user_id, name FROM players WHERE id = ? LIMIT 1"),
+            ArgumentMatchers.<PlayerDaoImpl.PlayerRowMapper>any(),
+            ArgumentMatchers.eq(1L)
+        );
+    }
     
 
 }

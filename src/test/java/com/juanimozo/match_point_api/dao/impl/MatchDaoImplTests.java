@@ -1,5 +1,6 @@
 package com.juanimozo.match_point_api.dao.impl;
 
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 
 import org.junit.jupiter.api.Test;
@@ -10,6 +11,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.jdbc.core.JdbcTemplate;
 
+import com.juanimozo.match_point_api.TestDataUtil;
 import com.juanimozo.match_point_api.domain.Match;
 
 @ExtendWith(MockitoExtension.class)
@@ -23,20 +25,24 @@ public class MatchDaoImplTests {
 
     @Test
     public void testThatCreatesMatchGeneratesCorrectSql() {
-        Match match = Match.builder()
-                .id(1L)
-                .userId(1L)
-                .playedAt("2023-06-01T10:00:00Z")
-                .durationSeconds(4000)
-                .courtName(null)
-                .winnerTeam(1)
-                .build();
+        Match match = TestDataUtil.createTestMatch();
 
         underTest.create(match);
 
         verify(jdbcTemplate).update(
-            ArgumentMatchers.eq("INSERT INTO matches (id, user_id, played_at, duration_seconds, court_name, winner_team) VALUES (?, ?, ?, ?, ?, ?)"),
-            ArgumentMatchers.eq(1L), ArgumentMatchers.eq(1L), ArgumentMatchers.eq("2023-06-01T10:00:00Z"), ArgumentMatchers.eq(4000), ArgumentMatchers.eq(null), ArgumentMatchers.eq(1)
+            eq("INSERT INTO matches (id, user_id, played_at, duration_seconds, court_name, winner_team) VALUES (?, ?, ?, ?, ?, ?)"),
+            eq(1L), eq(1L), eq("2023-06-01T10:00:00Z"), eq(4000), eq(null), eq(1)
+        );
+    }
+
+    @Test
+    public void testThatFinds1GeneratesCorrectSql() {
+        underTest.findOne(1L);
+
+        verify(jdbcTemplate).query(
+            eq("SELECT id, user_id, played_at, duration_seconds, court_name, winner_team FROM matches WHERE id = ? LIMIT 1"),
+            ArgumentMatchers.<MatchDaoImpl.MatchRowMapper>any(),
+            eq(1L)
         );
     }
 
