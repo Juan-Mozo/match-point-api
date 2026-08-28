@@ -9,7 +9,7 @@ CREATE TABLE "users" (
     "username" varchar(32) NOT NULL UNIQUE,
     "email" varchar(255) NOT NULL UNIQUE,
     "password_hash" varchar(255) NOT NULL,
-    "created_at" timestamptz NOT NULL DEFAULT now(),
+    "created_at" timestamp with time zone NOT NULL DEFAULT now(),
     CONSTRAINT "users.pkey" PRIMARY KEY ("id")
 );
 
@@ -24,7 +24,8 @@ CREATE TABLE "players" (
 CREATE TABLE "matches" (
     "id" bigint GENERATED ALWAYS AS IDENTITY,
     "user_id" bigint NOT NULL,
-    "played_at" timestamptz NOT NULL,
+    -- "played_at" timestamptz NOT NULL,
+    "played_at" timestamp with time zone NOT NULL,
     "duration_seconds" integer NOT NULL,
     "court_name" varchar(64),
     "winner_team" integer CHECK (winner_team IN (1, 2)),
