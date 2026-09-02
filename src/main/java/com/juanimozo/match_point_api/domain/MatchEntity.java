@@ -24,14 +24,14 @@ import lombok.NoArgsConstructor;
 @Builder
 @Entity
 @Table(name = "matches")
-public class Match {
+public class MatchEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+    private UserEntity user;
 
     @Column(nullable = false, name = "played_at")
     private Instant playedAt;

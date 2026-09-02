@@ -4,9 +4,9 @@ import java.util.List;
 
 import org.springframework.data.repository.CrudRepository;
 
-import com.juanimozo.match_point_api.domain.Match;
-import com.juanimozo.match_point_api.domain.User;
+import com.juanimozo.match_point_api.domain.MatchEntity;
+import com.juanimozo.match_point_api.domain.UserEntity;
 
-public interface MatchRepository extends CrudRepository<Match, Long> {
-    List<Match> findAllByUser(User user);
+public interface MatchRepository extends CrudRepository<MatchEntity, Long> {
+    List<MatchEntity> findAllByUser(UserEntity user);
 }

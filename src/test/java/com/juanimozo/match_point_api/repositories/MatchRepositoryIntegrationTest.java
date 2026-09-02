@@ -9,8 +9,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import com.juanimozo.match_point_api.domain.Match;
-import com.juanimozo.match_point_api.domain.User;
+import com.juanimozo.match_point_api.domain.MatchEntity;
+import com.juanimozo.match_point_api.domain.UserEntity;
 
 @SpringBootTest
 public class MatchRepositoryIntegrationTest {
@@ -23,46 +23,46 @@ public class MatchRepositoryIntegrationTest {
 
     @Test
     public void testThatGetMatchesFromSpecificUserReturnsTheCorrectMatches() {
-        User targetUser = userRepository.save(User.builder()
+        UserEntity targetUser = userRepository.save(UserEntity.builder()
                 .username("target-user")
                 .email("target.user@example.com")
                 .passwordHash("hash-1")
                 .createdAt(Instant.parse("2023-06-01T10:00:00Z"))
                 .build());
 
-        User otherUser = userRepository.save(User.builder()
+        UserEntity otherUser = userRepository.save(UserEntity.builder()
                 .username("other-user")
                 .email("other.user@example.com")
                 .passwordHash("hash-2")
                 .createdAt(Instant.parse("2023-06-02T10:00:00Z"))
                 .build());
 
-        Match firstMatch = matchRepository.save(Match.builder()
+        MatchEntity firstMatch = matchRepository.save(MatchEntity.builder()
                 .user(targetUser)
                 .playedAt(Instant.parse("2023-06-03T10:00:00Z"))
                 .durationSeconds(1800)
                 .winnerTeam(1)
                 .build());
 
-        Match secondMatch = matchRepository.save(Match.builder()
+        MatchEntity secondMatch = matchRepository.save(MatchEntity.builder()
                 .user(targetUser)
                 .playedAt(Instant.parse("2023-06-04T10:00:00Z"))
                 .durationSeconds(2100)
                 .winnerTeam(2)
                 .build());
 
-        matchRepository.save(Match.builder()
+        matchRepository.save(MatchEntity.builder()
                 .user(otherUser)
                 .playedAt(Instant.parse("2023-06-05T10:00:00Z"))
                 .durationSeconds(2400)
                 .winnerTeam(1)
                 .build());
 
-        List<Match> matchesForTargetUser = matchRepository.findAllByUser(targetUser);
+        List<MatchEntity> matchesForTargetUser = matchRepository.findAllByUser(targetUser);
 
         assertThat(matchesForTargetUser).hasSize(2);
         assertThat(matchesForTargetUser)
-                .extracting(Match::getId)
+                .extracting(MatchEntity::getId)
                 .containsExactlyInAnyOrder(firstMatch.getId(), secondMatch.getId());
     }
 }
