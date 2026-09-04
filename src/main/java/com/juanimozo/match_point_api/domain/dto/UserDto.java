@@ -1,6 +1,7 @@
 package com.juanimozo.match_point_api.domain.dto;
 
 import java.time.Instant;
+import java.util.UUID;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -13,7 +14,7 @@ import lombok.NoArgsConstructor;
 @Builder
 public class UserDto {
 
-    private Long id;
+    private UUID id;
 
     private String username;
 

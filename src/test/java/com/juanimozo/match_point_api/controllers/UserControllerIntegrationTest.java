@@ -56,8 +56,6 @@ public class UserControllerIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(userJson)
         ).andExpect(
-            MockMvcResultMatchers.jsonPath("$.id").isNumber()
-        ).andExpect(
             MockMvcResultMatchers.jsonPath("$.username").isString()
         ).andExpect(
             MockMvcResultMatchers.jsonPath("$.email").isString()
